@@ -1,11 +1,10 @@
 # app.py
 from flask import Flask, request, jsonify
 import requests
-import json
 
 app = Flask(__name__)
 
-@app.route('/', methods=['GET', 'OPTIONS'])
+@app.route('/like', methods=['GET', 'OPTIONS'])
 def like_api():
     # Handle CORS
     if request.method == 'OPTIONS':
@@ -70,6 +69,14 @@ def like_api():
             "status": 0,
             "error": str(e)
         })
+
+# Root route for testing
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({
+        "message": "API is working! Use /like?uid=YOUR_UID",
+        "example": "https://your-api.vercel.app/like?uid=1888968240"
+    })
 
 if __name__ == '__main__':
     app.run(debug=True)
